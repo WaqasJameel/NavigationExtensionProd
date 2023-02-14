@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+    <ClientSideComponentInstance
+        Title="TaxNav"
+        Location="ClientSideExtension.ApplicationCustomizer"
+        ComponentId="628c44b1-6af3-4b0b-ba1f-64dd26970073"
+        Properties="{&quot;testMessage&quot;:&quot;Test message&quot;}">
+    </ClientSideComponentInstance>
+</Elements>
