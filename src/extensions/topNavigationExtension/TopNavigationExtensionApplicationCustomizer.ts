@@ -8,7 +8,7 @@ import {
 } from "@microsoft/sp-application-base";
 import {escape} from "@microsoft/sp-lodash-subset";
 import {ILabelMatchInfo,Session} from "@pnp/sp-taxonomy";
-import * as strings from "TaxNavApplicationCustomizerStrings";
+import * as strings from "TopNavigationExtensionApplicationCustomizerStrings";
 import {SPComponentLoader} from "@microsoft/sp-loader";
 import styles from "./AppCustomizer.module.scss";
 // import ReactTooltip from "react-tooltip"; // Commented 13-02-2023 by Waqas Jamil
@@ -74,7 +74,7 @@ let factor_two = 1;
 let tree = { term: [], children: [] };
 let is_home = false;
 
-const LOG_SOURCE: string = "TaxNavApplicationCustomizer";
+const LOG_SOURCE: string = "TopNavigationExtensionApplicationCustomizer";
 
 export interface ITaxNavApplicationCustomizerProperties {
   testMessage: string;
@@ -84,7 +84,7 @@ export interface ITaxNavApplicationCustomizerProperties {
 
 let counting_second_level_children_no_childen = 0;
 
-export default class TaxNavApplicationCustomizer extends BaseApplicationCustomizer<
+export default class TopNavigationExtensionApplicationCustomizer extends BaseApplicationCustomizer<
   ITaxNavApplicationCustomizerProperties
 > {
   private _topPlaceholder: PlaceholderContent | undefined;
@@ -364,12 +364,6 @@ export default class TaxNavApplicationCustomizer extends BaseApplicationCustomiz
    // var x=document.getElementsByName("body")[0];
 
   //  x.classList.add("show_publish");
-
-
-
-
-
-
   
   // if(portal_url.toLowerCase().indexOf('Mode=Edit')!==-1)
   // {
@@ -378,19 +372,7 @@ export default class TaxNavApplicationCustomizer extends BaseApplicationCustomiz
   //         $('body').addClass('show_publish_button');
   //       });   
   // }
-
-
-
-
-
-
-
-
-
-
-
-
-
+  
     // if(("https://alphabold.sharepoint.com/SitePages/ABHome.aspx".toLowerCase()!= portal_url.toLowerCase())&&("https://alphabold.sharepoint.com".toLowerCase()!= portal_url.toLowerCase()))
     // {
 
@@ -404,8 +386,6 @@ export default class TaxNavApplicationCustomizer extends BaseApplicationCustomiz
     {
           console.log("Inside Edit Mode");
     }
-
-
 
     if(portal_url.toLowerCase()!="https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase())
     {
@@ -1110,8 +1090,8 @@ export default class TaxNavApplicationCustomizer extends BaseApplicationCustomiz
     //"Taxonomy_e4BdfRppTsJzQ/GpS4+oBw=="
     
     const store = await taxonomy.termStores.getByName(
-     //"Taxonomy_3uoEd4FJufp7hiqHvWFqhw=="
-    "Taxonomy_e4BdfRppTsJzQ/GpS4+oBw=="
+     "Taxonomy_3uoEd4FJufp7hiqHvWFqhw=="
+    //  "Taxonomy_e4BdfRppTsJzQ/GpS4+oBw=="
 
     );
     const setWithData = await store.getTermSetById(

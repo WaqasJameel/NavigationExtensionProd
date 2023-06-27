@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-extension-manifest.schema.json",
 
-  "id": "628c44b1-6af3-4b0b-ba1f-64dd26970073",
-  "alias": "TaxNavApplicationCustomizer",
+  "id": "0c848b44-e6bf-4d3d-bc33-5f002298529c",
+  "alias": "TopNavigationExtensionApplicationCustomi",
   "componentType": "Extension",
   "extensionType": "ApplicationCustomizer",
 

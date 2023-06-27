@@ -6,7 +6,7 @@
     "default": {
       "pageUrl": "https://alphabold.sharepoint.com/sites/SharePointPractice/SitePages/ABInternalPortal.aspx",
       "customActions": {
-        "628c44b1-6af3-4b0b-ba1f-64dd26970073": {
+        "0c848b44-e6bf-4d3d-bc33-5f002298529c": {
           "location": "ClientSideExtension.ApplicationCustomizer",
           "properties": {
             "testMessage": "Test message"
@@ -14,10 +14,10 @@
         }
       }
     },
-    "taxNav": {
+    "topNavigationExtension": {
       "pageUrl": "https://alphabold.sharepoint.com/sites/SharePointPractice/SitePages/ABInternalPortal.aspx",
       "customActions": {
-        "628c44b1-6af3-4b0b-ba1f-64dd26970073": {
+        "0c848b44-e6bf-4d3d-bc33-5f002298529c": {
           "location": "ClientSideExtension.ApplicationCustomizer",
           "properties": {
             "testMessage": "Test message"

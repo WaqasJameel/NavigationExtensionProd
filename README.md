@@ -1,4 +1,4 @@
-# tax-nav
+# top-navigation-extension
 
 ## Summary
 

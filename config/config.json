@@ -2,17 +2,17 @@
   "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
   "version": "2.0",
   "bundles": {
-    "tax-nav-application-customizer": {
+    "top-navigation-extension-application-customizer": {
       "components": [
         {
-          "entrypoint": "./lib/extensions/taxNav/TaxNavApplicationCustomizer.js",
-          "manifest": "./src/extensions/taxNav/TaxNavApplicationCustomizer.manifest.json"
+          "entrypoint": "./lib/extensions/topNavigationExtension/TopNavigationExtensionApplicationCustomizer.js",
+          "manifest": "./src/extensions/topNavigationExtension/TopNavigationExtensionApplicationCustomizer.manifest.json"
         }
       ]
     }
   },
   "externals": {},
   "localizedResources": {
-    "TaxNavApplicationCustomizerStrings": "lib/extensions/taxNav/loc/{locale}.js"
+    "TopNavigationExtensionApplicationCustomizerStrings": "lib/extensions/topNavigationExtension/loc/{locale}.js"
   }
 }

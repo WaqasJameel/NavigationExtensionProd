@@ -1,5 +1,5 @@
 {
-  "name": "tax-nav",
+  "name": "top-navigation-extension",
   "version": "0.0.1",
   "private": true,
   "main": "lib/index.js",
