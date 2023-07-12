@@ -1089,11 +1089,13 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
     
     //"Taxonomy_e4BdfRppTsJzQ/GpS4+oBw=="
     
-    const store = await taxonomy.termStores.getByName(
-     "Taxonomy_3uoEd4FJufp7hiqHvWFqhw=="
-    //  "Taxonomy_e4BdfRppTsJzQ/GpS4+oBw=="
+    // const store = await taxonomy.termStores.getByName(
+    //  "Taxonomy_3uoEd4FJufp7hiqHvWFqhw=="
+    // //  "Taxonomy_e4BdfRppTsJzQ/GpS4+oBw=="
+    // );
 
-    );
+    const store = await taxonomy.termStores.getById("5350107965ec425a8e0930da009e87c3");
+
     const setWithData = await store.getTermSetById(
       "e9a77e9a-88de-4e40-ac10-227652b67551"
     );
