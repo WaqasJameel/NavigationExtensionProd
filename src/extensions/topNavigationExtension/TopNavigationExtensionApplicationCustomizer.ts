@@ -834,18 +834,33 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
                 departments_iterator_no_children <
                 counting_second_level_children_no_childen
               ) {
-                if (departments_iterator_no_children == 0) {
-                  departments_second_child_no_childen = `<div class="col-sm-4 col-md-3">
-                            <ul class="list-unstyled megamenu-list">`;
-                }
 
-                departments_second_child_no_childen =
-                  departments_second_child_no_childen +
-                  `<li  id="${child2.name}" >
-                      <a  href="${child2.term.CustomProperties.url}">
-                      <b>  ${child2.name}</b>
-                      </a>
-                    </li>`;
+                // Commented by Muhammad Waqas [19-12-2023]
+
+                // if (departments_iterator_no_children == 0) {
+                //   departments_second_child_no_childen = `<div class="col-sm-4 col-md-3">
+                //             <ul class="list-unstyled megamenu-list">`;
+                // }
+
+                // departments_second_child_no_childen =
+                //   departments_second_child_no_childen +
+                //   `<li  id="${child2.name}" >
+                //       <a  href="${child2.term.CustomProperties.url}">
+                //       <b>  ${child2.name}</b>
+                //       </a>
+                //     </li>`;
+
+                departments_second_child_no_childen +=
+                `<div class="col-sm-4 col-md-3">
+                <ul class="list-unstyled megamenu-list">
+                  <li id="${child2.name}">
+                    <a href="${child2.term.CustomProperties.url}">
+                      <b>${child2.name}</b>
+                    </a>
+                  </li>
+                </ul>
+              </div>`;
+                // Commented by Muhammad Waqas [19-12-2023]
 
                 if (
                   departments_iterator_no_children ==
@@ -853,8 +868,9 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
                 ) {
                   first_child_encompasing_html =
                     first_child_encompasing_html +
-                    departments_second_child_no_childen +
-                    `</ul></div>`;
+                    departments_second_child_no_childen;
+                    // Commented by Muhammad Waqas [19-12-2023]
+                    // `</ul></div>`;
 
                   departments_iterator_no_children++;
                 }
