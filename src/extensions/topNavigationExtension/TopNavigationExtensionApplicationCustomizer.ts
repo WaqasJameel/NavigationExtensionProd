@@ -6,10 +6,10 @@ import {
   PlaceholderContent,
   PlaceholderName,
 } from "@microsoft/sp-application-base";
-import {escape} from "@microsoft/sp-lodash-subset";
-import {ILabelMatchInfo,Session} from "@pnp/sp-taxonomy";
+import { escape } from "@microsoft/sp-lodash-subset";
+import { ILabelMatchInfo, Session } from "@pnp/sp-taxonomy";
 import * as strings from "TopNavigationExtensionApplicationCustomizerStrings";
-import {SPComponentLoader} from "@microsoft/sp-loader";
+import { SPComponentLoader } from "@microsoft/sp-loader";
 import styles from "./AppCustomizer.module.scss";
 // import ReactTooltip from "react-tooltip"; // Commented 13-02-2023 by Waqas Jamil
 
@@ -57,7 +57,7 @@ import { Children } from "react";
 
 
 
-let projects_temp_obj_clone=[];
+let projects_temp_obj_clone = [];
 
 let isexternal = false;
 let hrcurruser: string;
@@ -158,11 +158,11 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
     console.log("I am called");
     console.log(
       "AlphaBOLD clients without innerHTML" +
-        document.getElementById("AlphaBOLD Clients")
+      document.getElementById("AlphaBOLD Clients")
     );
     console.log(
       "AlphaBOLD clients with innerHTML" +
-        document.getElementById("AlphaBOLD Clients").innerHTML
+      document.getElementById("AlphaBOLD Clients").innerHTML
     );
     document.getElementById("AlphaBOLD Clients").innerHTML = "";
     // $('#SuiteNavWrapper').remove();
@@ -244,7 +244,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
         //   document.getElementsByName("PM-Status Report")[0] != null
         // ) {
         //   console.log("Inside Undefined 1");
-    
+
         //   document
         //     .getElementsByName("PM-Status Report")[0]
         //     .getElementsByTagName("a")[0]
@@ -265,7 +265,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
         //   document.getElementsByName("Project Status Report View")[0] != undefined
         // ) {
         //   console.log("Inside Undefined 2");
-    
+
         //   document
         //     .getElementsByName("Project Status Report View")[0]
         //     .getElementsByTagName("a")[0]
@@ -361,91 +361,78 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
   public async onInit(): Promise<any> {
     var portal_url = window.location.href;
 
-   // var x=document.getElementsByName("body")[0];
+    // var x=document.getElementsByName("body")[0];
 
-  //  x.classList.add("show_publish");
-  
-  // if(portal_url.toLowerCase().indexOf('Mode=Edit')!==-1)
-  // {
-  //      console.log("Inside the condition");
-  //       $(function() {
-  //         $('body').addClass('show_publish_button');
-  //       });   
-  // }
-  
+    //  x.classList.add("show_publish");
+
+    // if(portal_url.toLowerCase().indexOf('Mode=Edit')!==-1)
+    // {
+    //      console.log("Inside the condition");
+    //       $(function() {
+    //         $('body').addClass('show_publish_button');
+    //       });   
+    // }
+
     // if(("https://alphabold.sharepoint.com/SitePages/ABHome.aspx".toLowerCase()!= portal_url.toLowerCase())&&("https://alphabold.sharepoint.com".toLowerCase()!= portal_url.toLowerCase()))
     // {
 
 
-    console.log("portal_url",portal_url.toLowerCase());
-    console.log("portal_url_ 2","https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase());
-    console.log(portal_url.toLowerCase()!="https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase());
+    console.log("portal_url", portal_url.toLowerCase());
+    console.log("portal_url_ 2", "https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase());
+    console.log(portal_url.toLowerCase() != "https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase());
 
 
-    if(portal_url.toLowerCase().indexOf('Mode=Edit')!==-1)
-    {
-          console.log("Inside Edit Mode");
+    if (portal_url.toLowerCase().indexOf('Mode=Edit') !== -1) {
+      console.log("Inside Edit Mode");
     }
 
-    if(portal_url.toLowerCase()!="https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase())
-    {
+    if (portal_url.toLowerCase() != "https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase()) {
 
       console.log("Inside homepage");
 
+      await this.context.httpClient.get(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css",
+        SPHttpClient.configurations.v1
+      );
+      SPComponentLoader.loadCss(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css"
+      );
 
-      
-    await this.context.httpClient.get(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css",
-      SPHttpClient.configurations.v1
-    );
-    SPComponentLoader.loadCss(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css"
-    );
+      // SPComponentLoader.loadCss("https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css");
 
-    // SPComponentLoader.loadCss("https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css");
+      await this.context.httpClient.get(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/common.min.css",
+        SPHttpClient.configurations.v1
+      );
 
-    
-    
-    await this.context.httpClient.get(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/common.min.css",
-      SPHttpClient.configurations.v1
-    );
+      SPComponentLoader.loadCss(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/common.min.css"
+      );
 
-
-    SPComponentLoader.loadCss(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/common.min.css"
-    );
-
-    // SPComponentLoader.loadCss(
-    //   "https://alphabold.sharepoint.com/Styles/css/bootstrap_4.min.css"
-    // );
-    await SPComponentLoader.loadCss(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/fonts/_flaticon.scss"
-    );
-    await SPComponentLoader.loadCss(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/custom-fonts.min.css"
-    );
-    await SPComponentLoader.loadCss(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/footable.min.css"
-    );
-    SPComponentLoader.loadCss(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/animate.css"
-    );
-    SPComponentLoader.loadCss(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/main-banner.css"
-    );
-    SPComponentLoader.loadCss(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/owl.carousel.css"
-    );
-    
-
-    SPComponentLoader.loadCss(
-      "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/custom-branding-responsive.min.css"
-    );
-
-
-
-
+      // SPComponentLoader.loadCss(
+      //   "https://alphabold.sharepoint.com/Styles/css/bootstrap_4.min.css"
+      // );
+      await SPComponentLoader.loadCss(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/fonts/_flaticon.scss"
+      );
+      await SPComponentLoader.loadCss(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/custom-fonts.min.css"
+      );
+      await SPComponentLoader.loadCss(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/footable.min.css"
+      );
+      SPComponentLoader.loadCss(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/animate.css"
+      );
+      SPComponentLoader.loadCss(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/main-banner.css"
+      );
+      SPComponentLoader.loadCss(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/owl.carousel.css"
+      );
+      SPComponentLoader.loadCss(
+        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/custom-branding-responsive.min.css"
+      );
     }
 
 
@@ -456,7 +443,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
     );
 
     first_child_encompasing_html = ``;
-    var date = new Date();
+    // var date = new Date();
 
     SPComponentLoader.loadScript(
       "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js",
@@ -467,88 +454,87 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
         { globalExportsName: "jQuery" }
       ).then((pop: any) => {
         SPComponentLoader.loadScript(
-          "https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js",
+          "https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js",
+          // "https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js",
           { globalExportsName: "jQuery" }
         ).then((boot: any) => {
-          SPComponentLoader.loadScript(
-            "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js"
-          );
+          SPComponentLoader.loadScript("https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js");
         });
-        SPComponentLoader.loadScript(
-          "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js",
-          { globalExportsName: "jQuery" }
-        ).then((boot: any) => {});
+        // SPComponentLoader.loadScript(
+        //   "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js",
+        //   { globalExportsName: "jQuery" }
+        // ).then((boot: any) => { });
       });
     });
-      // if(("https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase()!= portal_url.toLowerCase())
-      // // &&
-      // //    ("https://alphabold.sharepoint.com".toLowerCase()!= portal_url.toLowerCase())
-      //    )
-      // {
+    // if(("https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase()!= portal_url.toLowerCase())
+    // // &&
+    // //    ("https://alphabold.sharepoint.com".toLowerCase()!= portal_url.toLowerCase())
+    //    )
+    // {
 
-      // await this.context.httpClient.get("https://alphabold.sharepoint.com/Styles/css/bootstrap_4.min.css", SPHttpClient.configurations.v1);
-      // SPComponentLoader.loadCss("https://alphabold.sharepoint.com/Styles/css/bootstrap_4.min.css");
+    // await this.context.httpClient.get("https://alphabold.sharepoint.com/Styles/css/bootstrap_4.min.css", SPHttpClient.configurations.v1);
+    // SPComponentLoader.loadCss("https://alphabold.sharepoint.com/Styles/css/bootstrap_4.min.css");
 
-      // // SPComponentLoader.loadCss("https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css");
+    // // SPComponentLoader.loadCss("https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css");
 
-      // await this.context.httpClient.get("https://alphabold.sharepoint.com/Styles/css/common.min.css", SPHttpClient.configurations.v1);
-      // SPComponentLoader.loadCss("https://alphabold.sharepoint.com/Styles/css/common.min.css");
+    // await this.context.httpClient.get("https://alphabold.sharepoint.com/Styles/css/common.min.css", SPHttpClient.configurations.v1);
+    // SPComponentLoader.loadCss("https://alphabold.sharepoint.com/Styles/css/common.min.css");
 
-      // // SPComponentLoader.loadCss(
-      // //   "https://alphabold.sharepoint.com/Styles/css/bootstrap_4.min.css"
-      // // );
-      // await(SPComponentLoader.loadCss(
-      //   "https://alphabold.sharepoint.com/Styles/fonts/_flaticon.scss"
-      // ));
-      // await(SPComponentLoader.loadCss(
-      //   "https://alphabold.sharepoint.com/Styles/css/custom-fonts.min.css"
-      // ));
-      // await(SPComponentLoader.loadCss(
-      //   "https://alphabold.sharepoint.com/Styles/css/footable.min.css"
-      // ));
-      // SPComponentLoader.loadCss(
-      //   "https://alphabold.sharepoint.com/Styles/css/animate.css"
-      // );
-      // SPComponentLoader.loadCss(
-      //   "https://alphabold.sharepoint.com/Styles/css/main-banner.css"
-      // );
-      // SPComponentLoader.loadCss(
-      //   "https://alphabold.sharepoint.com/Styles/css/owl.carousel.css"
-      // );
-      // // SPComponentLoader.loadCss(
-      // //   "https://alphabold.sharepoint.com/Styles/css/common.min.css"
-      // // );
+    // // SPComponentLoader.loadCss(
+    // //   "https://alphabold.sharepoint.com/Styles/css/bootstrap_4.min.css"
+    // // );
+    // await(SPComponentLoader.loadCss(
+    //   "https://alphabold.sharepoint.com/Styles/fonts/_flaticon.scss"
+    // ));
+    // await(SPComponentLoader.loadCss(
+    //   "https://alphabold.sharepoint.com/Styles/css/custom-fonts.min.css"
+    // ));
+    // await(SPComponentLoader.loadCss(
+    //   "https://alphabold.sharepoint.com/Styles/css/footable.min.css"
+    // ));
+    // SPComponentLoader.loadCss(
+    //   "https://alphabold.sharepoint.com/Styles/css/animate.css"
+    // );
+    // SPComponentLoader.loadCss(
+    //   "https://alphabold.sharepoint.com/Styles/css/main-banner.css"
+    // );
+    // SPComponentLoader.loadCss(
+    //   "https://alphabold.sharepoint.com/Styles/css/owl.carousel.css"
+    // );
+    // // SPComponentLoader.loadCss(
+    // //   "https://alphabold.sharepoint.com/Styles/css/common.min.css"
+    // // );
 
-      // SPComponentLoader.loadCss(
-      //   "https://alphabold.sharepoint.com/Styles/css/custom-branding-responsive.min.css"
-      // );
+    // SPComponentLoader.loadCss(
+    //   "https://alphabold.sharepoint.com/Styles/css/custom-branding-responsive.min.css"
+    // );
 
-      // }
+    // }
 
 
 
-      // SPComponentLoader.loadCss(
-      //   "https://alphabold.sharepoint.com/Styles/css/megamenu.css"
-      // );
+    // SPComponentLoader.loadCss(
+    //   "https://alphabold.sharepoint.com/Styles/css/megamenu.css"
+    // );
 
-      
 
-    first_child_encompasing_html = ``;
-    var date = new Date();
 
-     SPComponentLoader.loadScript('https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js',{ globalExportsName: 'jQuery' }).then(($: any)  =>
-       {
-          SPComponentLoader.loadScript('https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js',{ globalExportsName: 'jQuery' }).then((pop: any)  =>
-        {
-           SPComponentLoader.loadScript('https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js', { globalExportsName: 'jQuery' }).then((boot: any)  =>
-          {
-            SPComponentLoader.loadScript('https://alphabold.sharepoint.com/Styles/js/common-jquery-function.js');
-         });
-         SPComponentLoader.loadScript('https://alphabold.sharepoint.com/Styles/js/common-jquery-function.js', { globalExportsName: 'jQuery' }).then((boot: any)  =>
-          {
-         });
-        });
-      });
+    // first_child_encompasing_html = ``;
+    // var date = new Date();
+
+    //  SPComponentLoader.loadScript('https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js',{ globalExportsName: 'jQuery' }).then(($: any)  =>
+    //    {
+    //       SPComponentLoader.loadScript('https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js',{ globalExportsName: 'jQuery' }).then((pop: any)  =>
+    //     {
+    //        SPComponentLoader.loadScript('https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js', { globalExportsName: 'jQuery' }).then((boot: any)  =>
+    //       {
+    //         SPComponentLoader.loadScript('https://alphabold.sharepoint.com/Styles/js/common-jquery-function.js');
+    //      });
+    //      SPComponentLoader.loadScript('https://alphabold.sharepoint.com/Styles/js/common-jquery-function.js', { globalExportsName: 'jQuery' }).then((boot: any)  =>
+    //       {
+    //      });
+    //     });
+    //   });
 
 
     if (
@@ -563,7 +549,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
         .setAttribute("data-interception", "off");
 
 
-        document
+      document
         .getElementsByName("PM-Status Report")[0]
         .getElementsByTagName("a")[0]
         .setAttribute("target", "_blank");
@@ -584,7 +570,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
         .setAttribute("data-interception", "off");
 
 
-        document
+      document
         .getElementsByName("Project Status Report View")[0]
         .getElementsByTagName("a")[0]
         .setAttribute("target", "_blank");
@@ -631,7 +617,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
     );
 
 
-    
+
     // if(portal_url.indexOf('Mode=Edit')!==-1)
     // {
     //     // console.log("Inside a new page",portal_url);
@@ -649,40 +635,38 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 
 
 
-    if(portal_url.toLowerCase().indexOf('mode=edit')!==-1)
-    {
-         console.log("Inside the condition");
-          $(function() {
-            $('body').addClass('show_publish_button');
-          });   
+    if (portal_url.toLowerCase().indexOf('mode=edit') !== -1) {
+      console.log("Inside the condition");
+      $(function () {
+        $('body').addClass('show_publish_button');
+      });
 
     }
 
-  
 
 
 
-    
-//    if(portal_url.toLowerCase()=="https://alphabold.sharepoint.com/sitepages/abhome.aspx")
-//    {
-//          $(function() {
-//            $('body').addClass('Landingpagelayout');
-//          });   
-//    }
 
 
-    
+    //    if(portal_url.toLowerCase()=="https://alphabold.sharepoint.com/sitepages/abhome.aspx")
+    //    {
+    //          $(function() {
+    //            $('body').addClass('Landingpagelayout');
+    //          });   
+    //    }
 
-    
-    if(portal_url.toLowerCase()=="https://alphabold.sharepoint.com/sitepages/abhome.aspx")
-    {
-          $(function(){
-            $('body').addClass('Landingpagelayout');
-          });   
+
+
+
+
+    if (portal_url.toLowerCase() == "https://alphabold.sharepoint.com/sitepages/abhome.aspx") {
+      $(function () {
+        $('body').addClass('Landingpagelayout');
+      });
     }
 
 
-    
+
     // if(portal_url.toLowerCase()=="https://alphabold.sharepoint.com/sites/devopsit/sitepages/organizational-chart.aspx")
     // {
     //       $(function(){
@@ -695,7 +679,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 
 
 
-    
+
     // $(function(){
     //   $('[data-toggle="tooltip"]').tooltip()
     // });
@@ -714,7 +698,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 
 
 
-  
+
   private async calledonnavigation() {
     console.log("called again:--", window.location.href);
     // alert(window.location.href);
@@ -724,7 +708,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
     ) {
       console.log(
         window.location.href !=
-          "https://alphabold.sharepoint.com/SitePages/ABHome.aspx"
+        "https://alphabold.sharepoint.com/SitePages/ABHome.aspx"
       );
       console.log("i am called");
       $("body").removeClass("hideribbon");
@@ -759,31 +743,9 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 
     //iterating the first level children
     tree.children.forEach(async function (child1, index) {
-      
-      
-      console.log("child1 name",child1.name);
-
-
-
-      
-
-
+      console.log("child1 name", child1.name);
       //if the first level child has children of its own---YES
       if (child1.children.length > 0) {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         //Checking if the child1's children is based on the "Department Schema"---YES
         if (child1.term.CustomProperties.menuColumn == 0) {
           //in the department schema checking to see how many items are single , ie have no ,
@@ -797,17 +759,17 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 
           first_child_encompasing_html =
             first_child_encompasing_html +
-      //These two are the original statements to come after 
-      //These statements show the dropdown classes but we have currenlty 
-      //disabled the classes
-      // <li class="dropdown yamm-fw"  id="${child1.name}" >
-         //   <a class="dropdown-toggle"  href="${child1.term.CustomProperties.url}">
-         
-      
+            //These two are the original statements to come after 
+            //These statements show the dropdown classes but we have currenlty 
+            //disabled the classes
+            // <li class="dropdown yamm-fw"  id="${child1.name}" >
+            //   <a class="dropdown-toggle"  href="${child1.term.CustomProperties.url}">
+
+
             `            
                 <li class="dropdown yamm-fw"  id="${child1.name}" >
 
-                    <a class="dropdown-toggle"  title="Please click to see the clients in tree view" href="${child1.term.CustomProperties.url}" data-tip="Hello" >
+                    <a class="dropdown-toggle" title="Please click to see the clients in tree view" href="${child1.term.CustomProperties.url}" data-tip="Hello" >
                        ${child1.name}
                     </a>  
 
@@ -851,7 +813,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
                 //     </li>`;
 
                 departments_second_child_no_childen +=
-                `<div class="col-sm-4 col-md-3">
+                  `<div class="col-sm-4 col-md-3">
                 <ul class="list-unstyled megamenu-list">
                   <li id="${child2.name}">
                     <a href="${child2.term.CustomProperties.url}">
@@ -869,8 +831,8 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
                   first_child_encompasing_html =
                     first_child_encompasing_html +
                     departments_second_child_no_childen;
-                    // Commented by Muhammad Waqas [19-12-2023]
-                    // `</ul></div>`;
+                  // Commented by Muhammad Waqas [19-12-2023]
+                  // `</ul></div>`;
 
                   departments_iterator_no_children++;
                 }
@@ -885,12 +847,12 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
             else {
               console.log("Inside 3");
               //add these toppings only on the
-           //   if (factor_two == 0 || factor_two % 2 != 0) {
-                first_child_encompasing_html =
-                  first_child_encompasing_html +
-                  `<div class="col-sm-4 col-md-3">
+              //   if (factor_two == 0 || factor_two % 2 != 0) {
+              first_child_encompasing_html =
+                first_child_encompasing_html +
+                `<div class="col-sm-4 col-md-3">
                            <ul class="list-unstyled megamenu-list">`;
-          //    }
+              //    }
 
               first_child_encompasing_html =
                 first_child_encompasing_html +
@@ -909,10 +871,10 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
                 first_child_encompasing_html + `</ul></li>`;
               //  factor_two++;
 
-            //  if (factor_two % 2 == 0) {
-                first_child_encompasing_html =
-                  first_child_encompasing_html + `</ul></div>`;
-            //  }
+              //  if (factor_two % 2 == 0) {
+              first_child_encompasing_html =
+                first_child_encompasing_html + `</ul></div>`;
+              //  }
 
               factor_two++;
             }
@@ -920,90 +882,41 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
           first_child_encompasing_html =
             first_child_encompasing_html + `</div></li></ul></li>`;
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         //No , the first level child does not follow the "Department Schema"----NO
         else {
           first_child_encompasing_html =
             first_child_encompasing_html +
             `
-              <li class="dropdown" id="${child1.name}" >
+              <li class="nav-item dropdown" id="${child1.name}" >
                 <a class="dropdown-toggle" href="#">${child1.name} </a>
-                <ul class="dropdown-menu">`;
+                <ul class="submenu dropdown-menu level1">`;
           //iterating the 2nd level children
           child1.children.forEach(function (child2) {
             if (child2.children.length == 0) {
-
-              if(child2.term.CustomProperties.isExternalLink!=null)
-              {
-
-                console.log("child2 properties",child2.term.CustomProperties);
-                if((child2.term.CustomProperties.isExternalLink == "true") )
-                {
-  
-  
-                first_child_encompasing_html =
-                  first_child_encompasing_html +
-                  `<li  id="${child2.name}"><a target="_blank" href="${child2.term.CustomProperties.url}">${child2.name}</a></li>`;
-  
+              if (child2.term.CustomProperties.isExternalLink != null) {
+                console.log("child2 properties", child2.term.CustomProperties);
+                if ((child2.term.CustomProperties.isExternalLink == "true")) {
+                  first_child_encompasing_html =
+                    first_child_encompasing_html +
+                    `<li  id="${child2.name}"><a target="_blank" href="${child2.term.CustomProperties.url}">${child2.name}</a></li>`;
                 }
-  
-  
-                if((child2.term.CustomProperties.isExternalLink == "false"))
-                {
-  
-  
+                if ((child2.term.CustomProperties.isExternalLink == "false")) {
+                  first_child_encompasing_html =
+                    first_child_encompasing_html +
+                    `<li  id="${child2.name}"><a href="${child2.term.CustomProperties.url}">${child2.name}</a></li>`;
+                }
+              }
+              else {
                 first_child_encompasing_html =
                   first_child_encompasing_html +
                   `<li  id="${child2.name}"><a href="${child2.term.CustomProperties.url}">${child2.name}</a></li>`;
-  
-                }
-
               }
-
-              else{
-
-                first_child_encompasing_html =
-                first_child_encompasing_html +
-                `<li  id="${child2.name}"><a href="${child2.term.CustomProperties.url}">${child2.name}</a></li>`;
-
-              }
-
-             
-
-
-            
-
-
-
-
-
-
             }
           });
           first_child_encompasing_html =
             first_child_encompasing_html + `</ul></li>`;
         }
       }
-
       //if the first level has no children
       else {
         //if it is home then we have to add the icon instead of the name
@@ -1062,7 +975,6 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 
         // }
       }
-
     });
     console.log("Successfull render navigation");
 
@@ -1100,11 +1012,11 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 
     // console.log("taxa is :-",url);
 
-    
+
     //previous taxanomy
-    
+
     //"Taxonomy_e4BdfRppTsJzQ/GpS4+oBw=="
-    
+
     // const store = await taxonomy.termStores.getByName(
     //  "Taxonomy_3uoEd4FJufp7hiqHvWFqhw=="
     // //  "Taxonomy_e4BdfRppTsJzQ/GpS4+oBw=="
@@ -1231,7 +1143,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
     }
 
     console.log("Successfully Loaded Sort Terms From Tree ");
-    console.log("This is a tree",tree);
+    console.log("This is a tree", tree);
 
     return tree;
 
@@ -1242,56 +1154,50 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 
 
 
-  
-  public async arrangeClientsAlphabetically(tree)
-  {
 
-    console.log("This is a tree2",tree);
+  public async arrangeClientsAlphabetically(tree) {
+
+    console.log("This is a tree2", tree);
 
     console.log("Inside function arrangeClientsAlphabetically");
 
     //Finding at which index the value the AlphaBOLD Clients is situated
 
     var temp_index;
-    for (var i = 0; i < tree.children.length; i++)
-    {
-        if(tree.children[i].name=="AlphaBOLD Clients")
-        {
-            temp_index=i;
-            break;
-        }        
+    for (var i = 0; i < tree.children.length; i++) {
+      if (tree.children[i].name == "AlphaBOLD Clients") {
+        temp_index = i;
+        break;
+      }
     }
-    
-    let temp_name=[];
-    let temp_obj=[];
+
+    let temp_name = [];
+    let temp_obj = [];
     let project_sites_
-    
-    console.log("temp_index",temp_index);
-    
+
+    console.log("temp_index", temp_index);
+
     //Finding how many clients there are , ie not how many projects there are  
-    var total_clients=tree.children[temp_index].children.length;
-    
-    
-    console.log("total_clients",total_clients);
+    var total_clients = tree.children[temp_index].children.length;
 
-    console.log("-----:Children:-----",tree.children[temp_index].children);
 
-    for(var client_index=0;client_index<total_clients;client_index++)
-    {
-        let total_projects=tree.children[temp_index].children[client_index].children.length
+    console.log("total_clients", total_clients);
 
-        for(var project_index=0;project_index<total_projects;project_index++)
-        {
-          
-        }
-         
+    console.log("-----:Children:-----", tree.children[temp_index].children);
+
+    for (var client_index = 0; client_index < total_clients; client_index++) {
+      let total_projects = tree.children[temp_index].children[client_index].children.length
+
+      for (var project_index = 0; project_index < total_projects; project_index++) {
+
+      }
+
 
     }
 
 
-    for(var k=0;k<total_clients;k++)
-    {
-       console.log(tree.children[temp_index].children[k].name ," has length",tree.children[temp_index].children[k].children.length);
+    for (var k = 0; k < total_clients; k++) {
+      console.log(tree.children[temp_index].children[k].name, " has length", tree.children[temp_index].children[k].children.length);
     }
 
 
@@ -1309,15 +1215,13 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 
 
 
-    
-for(let k=0;k<total_clients;k++)
-{
 
-  tree.children[temp_index].children[k].name.toUpperCase();
-  console.log("Inside the loop....");
+    for (let k = 0; k < total_clients; k++) {
 
-}
+      tree.children[temp_index].children[k].name.toUpperCase();
+      console.log("Inside the loop....");
 
+    }
 
 
 
@@ -1326,46 +1230,44 @@ for(let k=0;k<total_clients;k++)
 
 
 
-    for(var k=0;k<total_clients;k++)
-    {
-      console.log("clients:-----",tree.children[temp_index].children[k].name); 
-      console.log("clients object:-----",tree.children[temp_index].children[k]); 
+
+    for (var k = 0; k < total_clients; k++) {
+      console.log("clients:-----", tree.children[temp_index].children[k].name);
+      console.log("clients object:-----", tree.children[temp_index].children[k]);
 
       //pushing the simple name into an array
       temp_name.push(tree.children[temp_index].children[k].name);
 
-    
+
 
       //pushing the objects into an array
       temp_obj.push(tree.children[temp_index].children[k]);
-    
+
     }
 
-    console.log("temp_name",temp_name);
+    console.log("temp_name", temp_name);
 
-    let temp_name_Upper=[];
+    let temp_name_Upper = [];
 
 
-    for(let i=0;i<temp_name.length;i++)
-    {
-    
-      console.log("UpperCase",temp_name[i].toUpperCase());
-      temp_name_Upper[i]=temp_name[i].toUpperCase();
-    
+    for (let i = 0; i < temp_name.length; i++) {
+
+      console.log("UpperCase", temp_name[i].toUpperCase());
+      temp_name_Upper[i] = temp_name[i].toUpperCase();
+
     }
 
 
-    console.log("temp_name_length",temp_name.length);
-    console.log("temp_obj",temp_obj);
+    console.log("temp_name_length", temp_name.length);
+    console.log("temp_obj", temp_obj);
 
     //Sorting the array of the names
     temp_name.sort();
 
     temp_name_Upper.sort();
 
-    for(let i=0;i<temp_name.length;i++)
-    {
-      console.log("temp_name sorted",temp_name_Upper[i]);
+    for (let i = 0; i < temp_name.length; i++) {
+      console.log("temp_name sorted", temp_name_Upper[i]);
     }
 
 
@@ -1373,27 +1275,24 @@ for(let k=0;k<total_clients;k++)
 
 
     //temp_obj.sort();
-    let temp_sorting=["A","B","C","D","E","F","a","b","c","d","e","f","g","h","i","j","G","H"];
+    let temp_sorting = ["A", "B", "C", "D", "E", "F", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "G", "H"];
     temp_sorting.sort();
 
-    console.log("temp_sorting is here",temp_sorting);
+    console.log("temp_sorting is here", temp_sorting);
 
 
 
     //whenever you see an object from the 
     //temp_array is now the array of the objects that has been sorted
-    let temp_array=[];
-    for(let m=0;m<temp_name.length;m++)
-    {
-          let temp_name_=temp_name_Upper[m];
-          for(let n=0;n<temp_obj.length;n++)
-          {
-              if(temp_name_ == temp_obj[n].name.toUpperCase())
-              {
-                temp_array.push(temp_obj[n]);
-                break;
-              }
-          }
+    let temp_array = [];
+    for (let m = 0; m < temp_name.length; m++) {
+      let temp_name_ = temp_name_Upper[m];
+      for (let n = 0; n < temp_obj.length; n++) {
+        if (temp_name_ == temp_obj[n].name.toUpperCase()) {
+          temp_array.push(temp_obj[n]);
+          break;
+        }
+      }
     }
 
 
@@ -1421,41 +1320,38 @@ for(let k=0;k<total_clients;k++)
 
 
     //replacing the values
-    for(let k=0;k<temp_obj.length;k++)
-    {
-      console.log("Overriding ",temp_obj[k] ," with ", temp_array[k]);
+    for (let k = 0; k < temp_obj.length; k++) {
+      console.log("Overriding ", temp_obj[k], " with ", temp_array[k]);
       //temp_obj[k]=temp_array[k];
-      tree.children[temp_index].children[k]=temp_array[k];
+      tree.children[temp_index].children[k] = temp_array[k];
 
     }
 
-    console.log("Sorted tree",tree);
+    console.log("Sorted tree", tree);
 
 
-    let projects_temp_name=[]; 
+    let projects_temp_name = [];
 
-    let projects_temp_obj=[]; 
-
-
-    for(let k=0;k<temp_obj.length;k++)
-    {   
-
-      projects_temp_name=[];
-      projects_temp_obj=[]; 
+    let projects_temp_obj = [];
 
 
-      console.log(" Children of ",tree.children[temp_index].children[k].name, " are ");
-      let length_of_children=tree.children[temp_index].children[k].children.length;
-      let client_name=tree.children[temp_index].children[k].name;
+    for (let k = 0; k < temp_obj.length; k++) {
+
+      projects_temp_name = [];
+      projects_temp_obj = [];
 
 
-      for(let m=0;m<length_of_children;m++)
-      {
-        
+      console.log(" Children of ", tree.children[temp_index].children[k].name, " are ");
+      let length_of_children = tree.children[temp_index].children[k].children.length;
+      let client_name = tree.children[temp_index].children[k].name;
+
+
+      for (let m = 0; m < length_of_children; m++) {
+
 
         console.log(tree.children[temp_index].children[k].children[m].name);
         projects_temp_obj.push(tree.children[temp_index].children[k].children[m]);
-        let t_project_name=tree.children[temp_index].children[k].children[m].name.toUpperCase();
+        let t_project_name = tree.children[temp_index].children[k].children[m].name.toUpperCase();
         projects_temp_name.push(t_project_name);
 
 
@@ -1464,8 +1360,6 @@ for(let k=0;k<total_clients;k++)
 
 
 
-      
-     
 
 
 
@@ -1475,67 +1369,65 @@ for(let k=0;k<total_clients;k++)
 
 
 
-      console.log("Not Sorted Object",projects_temp_obj);
+
+
+      console.log("Not Sorted Object", projects_temp_obj);
       console.log("--**--");
 
-      console.log("Not Sorted Name",projects_temp_name);
+      console.log("Not Sorted Name", projects_temp_name);
       projects_temp_name.sort();
-      console.log("Sorted Name",projects_temp_name);
+      console.log("Sorted Name", projects_temp_name);
 
 
       //Creating a non-sorted duplicate array object
       //
 
-      let projects_temp_obj_clone=[];
+      let projects_temp_obj_clone = [];
 
 
-      
+
 
 
 
       // for(let m=0;m<projects_temp_obj.length;m++)
       // {
-        
-        
+
+
       //   projects_temp_obj_clone[m]=projects_temp_obj[m]
 
 
       // }
-      
-
-      console.log("Original Array", projects_temp_obj );
-     // console.log("Duplicate Array", projects_temp_obj_clone);
 
 
+      console.log("Original Array", projects_temp_obj);
+      // console.log("Duplicate Array", projects_temp_obj_clone);
 
 
 
 
-      for(let m=0;m<projects_temp_name.length;m++)
-      {
+
+
+      for (let m = 0; m < projects_temp_name.length; m++) {
         // let sorted_name=projects_temp_name[m];
         // let sorted_index=m;
         // let t_obj=projects_temp_obj[m]
 
-        for(let n=0;n<projects_temp_name.length;n++) 
-        {
-          if(projects_temp_name[m].toUpperCase()==projects_temp_obj[n].name.toUpperCase())
-          {
+        for (let n = 0; n < projects_temp_name.length; n++) {
+          if (projects_temp_name[m].toUpperCase() == projects_temp_obj[n].name.toUpperCase()) {
             projects_temp_obj_clone.push(projects_temp_obj[n])
-           
+
             break;
           }
 
         }
 
-        console.log("Sorted Aray Objects",projects_temp_obj_clone);
+        console.log("Sorted Aray Objects", projects_temp_obj_clone);
 
 
         //replacing the values
         // for(let p=0;p<projects_temp_name.length;p++) 
-        for(let p=0;p<projects_temp_obj_clone.length;p++)        
-        {
-          tree.children[temp_index].children[k].children[p]=projects_temp_obj_clone[p];      
+        for (let p = 0; p < projects_temp_obj_clone.length; p++) {
+          tree.children[temp_index].children[k].children[p] = projects_temp_obj_clone[p];
         }
 
 
@@ -1543,7 +1435,7 @@ for(let k=0;k<total_clients;k++)
 
       }
 
-      console.log("Sorted Aray Objects:-----",projects_temp_obj_clone);
+      console.log("Sorted Aray Objects:-----", projects_temp_obj_clone);
 
 
 
@@ -1557,7 +1449,7 @@ for(let k=0;k<total_clients;k++)
 
 
 
-      
+
 
 
 
@@ -1571,7 +1463,7 @@ for(let k=0;k<total_clients;k++)
 
 
 
-    let total_length_children=0;
+    let total_length_children = 0;
 
 
     // for(let k=0;k<temp_obj.length;k++)
@@ -1586,12 +1478,12 @@ for(let k=0;k<total_clients;k++)
     //   let client_name=tree.children[temp_index].children[k].name;
 
 
-    
-  
-    
 
 
-    
+
+
+
+
     // }
 
 
@@ -1605,35 +1497,35 @@ for(let k=0;k<total_clients;k++)
 
 
 
-    console.log("temp_array",temp_array);
+    console.log("temp_array", temp_array);
 
 
 
-    console.log("temp_name",temp_name);
+    console.log("temp_name", temp_name);
 
-    console.log("temp_obj latest",temp_obj);
+    console.log("temp_obj latest", temp_obj);
 
-    console.log("This is a sorted tree",tree);
+    console.log("This is a sorted tree", tree);
 
 
-  //  // for(var m=0;m<temp_name.length-1;m++)
-  // //  {
-  //       let temp_first;
-  //       let temp_second;
-  //       if(temp_name[m].toString() > temp_name[m+1].toString())
-  //       {   
+    //  // for(var m=0;m<temp_name.length-1;m++)
+    // //  {
+    //       let temp_first;
+    //       let temp_second;
+    //       if(temp_name[m].toString() > temp_name[m+1].toString())
+    //       {   
 
-  //         console.log(temp_name[i], "is being compared with", temp_name[i+1]);
+    //         console.log(temp_name[i], "is being compared with", temp_name[i+1]);
 
-  //       //  temp_first=temp_name[m];
-  //      //   temp_second=temp_name[m+1];          
-  //         temp_name[m]=temp_second;
-  //         temp_name[m+1]="temp_first";          
-  //       }
-       
-  //   }
+    //       //  temp_first=temp_name[m];
+    //      //   temp_second=temp_name[m+1];          
+    //         temp_name[m]=temp_second;
+    //         temp_name[m+1]="temp_first";          
+    //       }
 
-    
+    //   }
+
+
   }
 
 
@@ -1699,63 +1591,54 @@ for(let k=0;k<total_clients;k++)
 
         if (this._topPlaceholder.domElement) {
           let _topPlaceholder_Temp =
-            `
-         <header id="header">
-          <div class="container" style=" font-family: 'Oswald', sans-serif;font-family: 'Roboto', sans-serif;font-family: 'Roboto Condensed', sans-serif;font-family: 'Open Sans', sans-serif;">
-         <div class="logo-head wow fadeInDown">
-        <div class="row">
-          <div class="col-sm-8"> 
-            <!-- Logo --> 
-            <span class="logo"><a href="https://alphabold.sharepoint.com/SitePages/ABHome.aspx"><img src="https://alphabold.sharepoint.com/sites/DEVREPO/Styles/Images/Logo.png"  alt="logo" class="img-responsive"/></a></span> 
-            <!-- /Logo --> 
-          </div>
-          <div class="col-sm-4 justify-content-end align-self-center"> 
-            
-            <!-- custom-search-input -->
-            <div id="custom-search-input">
-              <div class="input-group">
-                <input type="text" class="form-control" placeholder="Search site and people" >
-                <div class="input-group-append">
-                  <button class="btn btn-secondary" type="button"><span class="flaticon-search"></span></button>
-                </div>
-              </div>
+            `<header id="header">
+            <div class="container" style=" font-family: 'Oswald', sans-serif;font-family: 'Roboto', sans-serif;font-family: 'Roboto Condensed', sans-serif;font-family: 'Open Sans', sans-serif;">
+               <div class="logo-head wow fadeInDown">
+                  <div class="row">
+                     <div class="col-sm-8">
+                        <!-- Logo --> 
+                        <span class="logo"><a href="https://alphabold.sharepoint.com/SitePages/ABHome.aspx"><img src="https://alphabold.sharepoint.com/sites/DEVREPO/Styles/Images/Logo.png"  alt="logo" class="img-responsive"/></a></span> 
+                        <!-- /Logo --> 
+                     </div>
+                     <div class="col-sm-4 justify-content-end align-self-center">
+                        <!-- custom-search-input -->
+                        <div id="custom-search-input">
+                           <div class="input-group">
+                              <input type="text" class="form-control" placeholder="Search site and people" >
+                              <div class="input-group-append">
+                                 <button class="btn btn-secondary" type="button"><span class="flaticon-search"></span></button>
+                              </div>
+                           </div>
+                        </div>
+                        <!-- /custom-search-input --> 
+                     </div>
+                  </div>
+               </div>
+               <!--START MAIN NAVIGATION-->
+               <nav id="main-navigation"  class="wow fadeInDown">
+                  <div id="navigation">
+                     <!-- START MAINMENU -->
+                     <div id="megamenucontainer">
+                        <div class="navbar navbar-expand-md navbar-light yamm">
+                           <div class="navbar-header d-md-none" data-toggle="collapse" data-target="#navbar-collapse-grid">
+                              <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-collapse-grid" aria-controls="navbar-collapse-grid" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="flaticon-menu-1"></span> 
+                              </button>
+                              <a href="#" class="navbar-brand visible-xs">Main Menu</a> 
+                           </div>
+                           <div id="navbar-collapse-grid" class="navbar-collapse collapse">
+                              <ul class="nav navbar-nav">
+                              `+ first_child_encompasing_html + `
+                              </ul>
+                           </div>
+                        </div>
+                     </div>
+                     <!-- END MAINMENU --> 
+                  </div>
+               </nav>
+               <!--END MAIN NAVIGATION--> 
             </div>
-            <!-- /custom-search-input --> 
-            
-          </div>
-        </div>
-      </div>
-      
-      <!--START MAIN NAVIGATION-->
-      <nav id="main-navigation"  class="wow fadeInDown">
-        <div id="navigation"> 
-          
-          <!-- START MAINMENU -->
-          <div id="megamenucontainer">
-            <div class="navbar navbar-expand-md navbar-light yamm">
-              <div class="navbar-header d-md-none" data-toggle="collapse" data-target="#navbar-collapse-grid">
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-collapse-grid" aria-controls="navbar-collapse-grid" aria-expanded="false" aria-label="Toggle navigation">
-                     <span class="flaticon-menu-1"></span> 
-                </button>
-                <a href="#" class="navbar-brand visible-xs">Main Menu</a> 
-            </div>
-            <div id="navbar-collapse-grid" class="navbar-collapse collapse">
-                <ul class="nav navbar-nav">` +
-            first_child_encompasing_html +
-            `
-           </ul>
-           </div>
-         </div>
-       </div>
-       <!-- END MAINMENU --> 
-       
-     </div>
-   </nav>
-   <!--END MAIN NAVIGATION--> 
-   
- </div>
-</header>
-  `;
+         </header>`;
 
           this._topPlaceholder.domElement.innerHTML = _topPlaceholder_Temp;
         }
@@ -1792,13 +1675,26 @@ for(let k=0;k<total_clients;k++)
           <div  id="footer">
              <div>
               <i class="footer-copyright ms-Icon ms-Icon--Info" aria-hidden="true"></i> ${escape(
-                bottomString
-              )}
+            bottomString
+          )}
             </div>
           </div>`;
         }
       }
     }
+
+    const dropdowns = document.querySelectorAll(".nav-item.dropdown");
+    console.log(`Dropdowns: ${dropdowns}`);
+    dropdowns.forEach((dropdown) => {
+      dropdown.addEventListener("mouseover", function () {
+        this.querySelector(".submenu.dropdown-menu.level1").classList.add("show");
+      });
+
+      dropdown.addEventListener("mouseleave", function () {
+        this.querySelector(".submenu.dropdown-menu.level1").classList.remove("show");
+      });
+    });
+
   }
 
   private _onDispose(): void {
