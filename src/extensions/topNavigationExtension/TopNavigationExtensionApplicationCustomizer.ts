@@ -386,24 +386,46 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
       console.log("Inside Edit Mode");
     }
 
+    const serverRequestPath: string = this.context.pageContext.site.serverRequestPath.toLowerCase();
+    const pageName: string = serverRequestPath.replace('/sitepages/', '').toLowerCase();
+    if (pageName === 'abhome.aspx') {
+      const head: any = document.getElementsByTagName("head")[0] || document.documentElement;
+      const bootstrapCSS: HTMLLinkElement = document.createElement("link");
+      bootstrapCSS.href = `https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css`;
+      bootstrapCSS.rel = "stylesheet";
+      bootstrapCSS.type = "text/css";
+      head.insertAdjacentElement("beforeEnd", bootstrapCSS);
+
+      // const bootstrapJS: HTMLScriptElement = document.createElement("script");
+      // bootstrapJS.src = `${tenantUrl}/Styles/js/bootstrap.bundle.min.js`;
+      // bootstrapJS.type = "text/javascript";
+      // bootstrapJS.async = true;
+      // head.insertAdjacentElement("beforeEnd", bootstrapJS);
+    }
+    else {
+      SPComponentLoader.loadCss('https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css');
+      // SPComponentLoader.loadScript('https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js');
+    }
+
+
     if (portal_url.toLowerCase() != "https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase()) {
 
       console.log("Inside homepage");
 
-      await this.context.httpClient.get(
-        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css",
-        SPHttpClient.configurations.v1
-      );
-      SPComponentLoader.loadCss(
-        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css"
-      );
+      // await this.context.httpClient.get(
+      //   "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css",
+      //   SPHttpClient.configurations.v1
+      // );
+      // SPComponentLoader.loadCss(
+      //   "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/bootstrap_4.min.css"
+      // );
 
       // SPComponentLoader.loadCss("https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css");
 
-      await this.context.httpClient.get(
-        "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/common.min.css",
-        SPHttpClient.configurations.v1
-      );
+      // await this.context.httpClient.get(
+      //   "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/common.min.css",
+      //   SPHttpClient.configurations.v1
+      // );
 
       SPComponentLoader.loadCss(
         "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/css/common.min.css"
@@ -453,6 +475,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
         "https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js",
         { globalExportsName: "jQuery" }
       ).then((pop: any) => {
+        // SPComponentLoader.loadScript("https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js");
         SPComponentLoader.loadScript(
           "https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js",
           // "https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js",
@@ -460,6 +483,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
         ).then((boot: any) => {
           SPComponentLoader.loadScript("https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js");
         });
+
         // SPComponentLoader.loadScript(
         //   "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js",
         //   { globalExportsName: "jQuery" }
@@ -1622,7 +1646,7 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
                         <div class="navbar navbar-expand-md navbar-light yamm">
                            <div class="navbar-header d-md-none" data-toggle="collapse" data-target="#navbar-collapse-grid">
                               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-collapse-grid" aria-controls="navbar-collapse-grid" aria-expanded="false" aria-label="Toggle navigation">
-                                <span class="flaticon-menu-1"></span> 
+                                <span class="flaticon-menu-1"></span>
                               </button>
                               <a href="#" class="navbar-brand visible-xs">Main Menu</a> 
                            </div>
@@ -1695,6 +1719,37 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
       });
     });
 
+    // Submenu
+    const submenus = document.querySelectorAll(".submenu.dropdown-menu.level2");
+    submenus.forEach((submenu) => {
+      submenu.addEventListener("mouseover", function () {
+        this.querySelector(".submenu.dropdown-menu.level2 li").classList.add("show");
+      });
+
+      submenu.addEventListener("mouseleave", function () {
+        this.querySelector(".submenu.dropdown-menu.level2 li").classList.remove("show");
+      });
+    });
+
+    document.querySelectorAll('.nav-item.dropdown > a').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        // Prevent Bootstrap's default dropdown behavior
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        // Optionally toggle dropdown manually
+        var menu = this.nextElementSibling; // .dropdown-menu
+        if (menu.classList.contains('show')) {
+          menu.classList.remove('show');
+        }
+        else {
+          document.querySelectorAll('.dropdown-menu.show').forEach(function (openMenu) {
+            openMenu.classList.remove('show');
+          });
+          menu.classList.add('show');
+        }
+      });
+    });
   }
 
   private _onDispose(): void {
