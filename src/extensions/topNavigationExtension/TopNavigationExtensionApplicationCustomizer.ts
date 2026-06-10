@@ -75,6 +75,14 @@ let tree = { term: [], children: [] };
 let is_home = false;
 
 const LOG_SOURCE: string = "TopNavigationExtensionApplicationCustomizer";
+const JQUERY_SCRIPT_URL: string =
+  "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js";
+const POPPER_SCRIPT_URL: string =
+  "https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js";
+const BOOTSTRAP_SCRIPT_URL: string =
+  "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/bootstrap.min.js";
+const COMMON_JQUERY_SCRIPT_URL: string =
+  "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js";
 
 export interface ITaxNavApplicationCustomizerProperties {
   testMessage: string;
@@ -89,6 +97,102 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
 > {
   private _topPlaceholder: PlaceholderContent | undefined;
   private _bottomPlaceholder: PlaceholderContent | undefined;
+
+  private async _loadNavigationScripts(): Promise<void> {
+    const windowWithScripts: any = window as any;
+    const jqueryInstance: any = await SPComponentLoader.loadScript(
+      JQUERY_SCRIPT_URL,
+      { globalExportsName: "jQuery" }
+    );
+
+    windowWithScripts.jQuery = windowWithScripts.jQuery || jqueryInstance || $;
+    windowWithScripts.$ = windowWithScripts.$ || windowWithScripts.jQuery;
+    this._defineRequireJsModule("jquery", windowWithScripts.jQuery);
+    this._configureRequireJsForBootstrap();
+
+    let popperInstance: any;
+    try {
+      popperInstance = await this._loadRequireJsModule("popper");
+    } catch (error) {
+      popperInstance = await SPComponentLoader.loadScript(POPPER_SCRIPT_URL, {
+        globalExportsName: "Popper",
+      });
+    }
+
+    windowWithScripts.Popper =
+      windowWithScripts.Popper || popperInstance;
+    this._defineRequireJsModule("popper", windowWithScripts.Popper);
+    this._defineRequireJsModule("popper.js", windowWithScripts.Popper);
+
+    await SPComponentLoader.loadScript(BOOTSTRAP_SCRIPT_URL, {
+      globalExportsName: "jQuery",
+    });
+    await SPComponentLoader.loadScript(COMMON_JQUERY_SCRIPT_URL);
+  }
+
+  private _configureRequireJsForBootstrap(): void {
+    const requireJs: any = this._getRequireJs();
+
+    if (requireJs && typeof requireJs.config === "function") {
+      requireJs.config({
+        map: {
+          "*": {
+            "popper.js": "popper",
+          },
+        },
+        paths: {
+          popper: POPPER_SCRIPT_URL.replace(/\.js$/, ""),
+        },
+        shim: {
+          popper: {
+            exports: "Popper",
+          },
+        },
+      });
+    }
+  }
+
+  private _defineRequireJsModule(moduleName: string, moduleValue: any): void {
+    const windowWithRequire: any = window as any;
+    const define: any = windowWithRequire.define;
+    const requireJs: any = this._getRequireJs();
+
+    if (
+      !moduleValue ||
+      !define ||
+      !define.amd ||
+      typeof define !== "function"
+    ) {
+      return;
+    }
+
+    if (
+      requireJs &&
+      typeof requireJs.defined === "function" &&
+      requireJs.defined(moduleName)
+    ) {
+      return;
+    }
+
+    define(moduleName, [], () => moduleValue);
+  }
+
+  private _getRequireJs(): any {
+    const windowWithRequire: any = window as any;
+    return windowWithRequire.requirejs || windowWithRequire.require;
+  }
+
+  private _loadRequireJsModule(moduleName: string): Promise<any> {
+    const requireJs: any = this._getRequireJs();
+
+    if (!requireJs || typeof requireJs !== "function") {
+      return Promise.reject(new Error("RequireJS is not available."));
+    }
+
+    return new Promise<any>((resolve, reject) => {
+      requireJs([moduleName], resolve, reject);
+    });
+  }
 
   public async hide_clients(): Promise<any> {
     console.log("Inside Hide Clients");
@@ -467,28 +571,10 @@ export default class TopNavigationExtensionApplicationCustomizer extends BaseApp
     first_child_encompasing_html = ``;
     // var date = new Date();
 
-    SPComponentLoader.loadScript(
-      "https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js",
-      { globalExportsName: "jQuery" }
-    ).then(($: any) => {
-      SPComponentLoader.loadScript(
-        "https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js",
-        { globalExportsName: "jQuery" }
-      ).then((pop: any) => {
-        // SPComponentLoader.loadScript("https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js");
-        SPComponentLoader.loadScript(
-          "https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js",
-          // "https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js",
-          { globalExportsName: "jQuery" }
-        ).then((boot: any) => {
-          SPComponentLoader.loadScript("https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js");
-        });
-
-        // SPComponentLoader.loadScript(
-        //   "https://alphabold.sharepoint.com/sites/DEVREPO/Styles/js/common-jquery-function.js",
-        //   { globalExportsName: "jQuery" }
-        // ).then((boot: any) => { });
-      });
+    this._loadNavigationScripts().catch((error: any) => {
+      const scriptLoadError: Error =
+        error instanceof Error ? error : new Error(String(error));
+      Log.error(LOG_SOURCE, scriptLoadError);
     });
     // if(("https://alphabold.sharepoint.com/SitePages/ImproveLoading.aspx".toLowerCase()!= portal_url.toLowerCase())
     // // &&
